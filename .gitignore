@@ -1,0 +1,21 @@
+# Ignore everything in root by default (crawler-ai-model, ad-monitoring-app-main, reports, PDFs, diagrams, etc.)
+/*
+
+# Keep only root markdown documentation, gitignore, backend, and frontend
+!.gitignore
+!/*.md
+!/backend/
+!/frontend/
+
+# Safety net for dependencies, build artifacts, uploads, and local secrets
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+uploads/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
