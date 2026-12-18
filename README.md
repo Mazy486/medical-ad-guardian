@@ -1,4 +1,4 @@
-# 🏥 Hệ thống AI Phát hiện dấu hiệu vi phạm quảng cáo trong y tế (Medical Guardian System)
+# 🏥 Hệ thống AI Phát hiện dấu hiệu vi phạm quảng cáo trong y tế (Medical Ad Guardian)
 
 Hệ thống tích hợp toàn diện gồm **Backend (NestJS)**, **Frontend (Next.js 15)**, **Hệ thống Crawler & AI Models (Python/FastAPI/ONNX)** dùng để thu thập, phân tích, kiểm tra và phát hiện các dấu hiệu vi phạm pháp luật trong lĩnh vực quảng cáo y tế (Khám chữa bệnh, thẩm mỹ, dược phẩm, thiết bị y tế).
 
@@ -100,12 +100,24 @@ python main.py
 3. **Kiểm duyệt viên (Human-in-the-loop):** Chuyên viên kiểm tra tại `/specialist/violations` hoặc `/specialist/expert-feedback`, lập hồ sơ vi phạm, trình lãnh đạo phê duyệt quyết định xử phạt hoặc chuyển An ninh mạng xử lý.
 
 ### Luồng 4: Kiểm tra Tự động (Automated Testing)
-Chạy bộ test kiểm tra toàn bộ ~170 bước nghiệp vụ của backend:
+Chạy đầy đủ các lớp kiểm thử tự động khớp với Chương 6 của báo cáo:
 ```bash
+# 1. Backend Unit Tests (9/9 suites)
 cd backend
+npm run test:unit
+
+# 2. Backend End-to-End API Flows (171/171 assertions - cần backend đang chạy)
 npm run test:flows
+
+# 3. Backend Load, Concurrency & Stability (750 req, 17/17 checks - cần backend đang chạy)
+npm run test:stability
+
+# 4. Frontend Build & 28-route SSR Smoke Check
+cd ../frontend
+npm run build
+npm run test:smoke
 ```
-Mong đợi kết quả: **0 lỗi (All flows passed successfully)**.
+Mong đợi kết quả: **0 lỗi (100% pass)**.
 
 ---
 

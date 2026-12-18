@@ -13,7 +13,8 @@
   "scripts": {
     "dev": "next dev --turbopack -H 0.0.0.0",
     "build": "next build",
-    "start": "next start -H 0.0.0.0"
+    "start": "next start -H 0.0.0.0",
+    "test:smoke": "node scripts/smoke-routes.mjs"
   },
   "devDependencies": {
     "@types/node": "^20",
