@@ -5,8 +5,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
 import { LOGO_SRC } from "@/assets/icons";
 import Link from "next/link";
-import { PORTALS, ROLE_ORDER, homeFor } from "@/config/portals";
-import { getApiBase, getLastRole, getSession, loginWithRole, saveSession } from "@/lib/auth";
+import { PORTALS, homeFor } from "@/config/portals";
+import { getApiBase, getSession, loginWithRole, saveSession } from "@/lib/auth";
 import { label } from "@/lib/labels";
 
 function errorText(result, roleLabel) {
@@ -28,7 +28,6 @@ function errorText(result, roleLabel) {
 export default function LoginPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [role, setRole] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -44,8 +43,6 @@ export default function LoginPage() {
       router.replace(homeFor(s));
       return;
     }
-    const last = getLastRole();
-    if (PORTALS[last]) setRole(last);
     if (new URLSearchParams(window.location.search).get("expired")) {
       setNotice("Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.");
     }
@@ -78,11 +75,15 @@ export default function LoginPage() {
     router.replace(okNext ? next : homeFor(session));
   };
 
-  const doLogin = async (chosenRole) => {
+  const doLogin = async (chosenRole = "") => {
     setError("");
     setSuggestRoles([]);
     setSubmitting(true);
-    let result = await loginWithRole({ email: email.trim(), password, role: chosenRole });
+    let result = await loginWithRole({
+      email: email.trim(),
+      password,
+      ...(chosenRole ? { role: chosenRole } : {}),
+    });
     if (!result.ok && result.status === 403 && result.data?.error === "ROLE_NOT_GRANTED") {
       const roles = (result.data.availableRoles || []).filter((r) => PORTALS[r]);
       if (!roles.length && result.data.accountType === "OFFICIAL") {
@@ -106,15 +107,11 @@ export default function LoginPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
-    if (!role) {
-      setError("Hãy chọn vai trò trước khi đăng nhập.");
-      return;
-    }
     if (!email.trim() || !password) {
       setError("Hãy nhập email và mật khẩu.");
       return;
     }
-    await doLogin(role);
+    await doLogin();
   };
 
   return (
@@ -214,7 +211,6 @@ export default function LoginPage() {
                         type="button"
                         className="ui-btn ui-btn-secondary ui-btn-sm"
                         onClick={() => {
-                          setRole(r);
                           doLogin(r);
                         }}
                       >
