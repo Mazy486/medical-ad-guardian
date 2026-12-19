@@ -4,7 +4,7 @@
  */
 const MAP = {
   ADMIN: {
-    role_request: () => "/admin/system-administration/role-requests",
+    role_request: (id) => (id ? `/admin/system-administration/role-requests?id=${id}` : "/admin/system-administration/role-requests"),
     user: () => "/admin/system-administration/users",
   },
   SPECIALIST: {
@@ -23,7 +23,7 @@ const MAP = {
     ad_item: (id) => `/manager/review?id=${id}`,
     violation: (id) => `/manager/violations/detail?id=${id}`,
     penalty_decision: () => "/manager/handling",
-    role_request: () => "/manager/role-requests",
+    role_request: (id) => (id ? `/manager/role-requests?id=${id}` : "/manager/role-requests"),
     precheck: (id) => `/manager/prechecks?id=${id}`,
     investigation_case: (id) => `/manager/cases?id=${id}`,
     suspect: (id) => `/manager/suspects/detail?id=${id}`,

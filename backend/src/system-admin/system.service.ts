@@ -497,7 +497,6 @@ export class RoleRequestsService {
       title: 'Form xin cấp quyền cán bộ mới',
       message: `${user.fullName} (${user.email}) xin vai trò ${LABELS.role[dto.requestedRoleCode] ?? dto.requestedRoleCode}`,
       type: 'TASK',
-      link: `/admin/role-requests/${r.id}`,
       entityType: 'role_request',
       entityId: r.id,
     });

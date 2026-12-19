@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { api, fileUrl } from "@/lib/api";
-import { useAction, useApi, useOptions, usePaged, useSession } from "@/lib/hooks";
+import { useAction, useApi, useOptions, usePaged, useQueryParam, useSession } from "@/lib/hooks";
 import { label, options } from "@/lib/labels";
 import { fmtDateTime } from "@/lib/format";
 import {
@@ -149,9 +149,13 @@ function Detail({ id, onDone, canGrantAll }) {
 
 /** Hộp thư duyệt form xin cấp quyền cán bộ (Admin + Lãnh đạo) */
 export default function RoleRequestsPage() {
+  const qId = useQueryParam("id");
   const list = usePaged("/role-requests", { status: "PENDING" });
   const { role } = useSession();
   const [activeId, setActiveId] = useState(null);
+  useEffect(() => {
+    if (qId) setActiveId(qId);
+  }, [qId]);
 
   return (
     <Page>

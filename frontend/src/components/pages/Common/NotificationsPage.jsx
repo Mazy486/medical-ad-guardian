@@ -27,7 +27,7 @@ export default function NotificationsPage() {
         /* vẫn mở được */
       }
     }
-    const href = n.link || entityHref(role, n.entityType, n.entityId);
+    const href = entityHref(role, n.entityType, n.entityId) || n.link;
     if (href) router.push(href);
     else list.reload();
   };
@@ -66,7 +66,7 @@ export default function NotificationsPage() {
         ) : (
           <div className="ui-inbox-list">
             {list.rows.map((n) => {
-              const href = n.link || entityHref(role, n.entityType, n.entityId);
+              const href = entityHref(role, n.entityType, n.entityId) || n.link;
               return (
                 <button key={n.id} type="button" className="ui-inbox-item" onClick={() => open(n)} style={{ background: n.isRead ? "#fff" : "#f3f7fe" }}>
                   <div className="ui-inbox-item-top">
